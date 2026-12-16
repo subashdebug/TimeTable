@@ -1,0 +1,319 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ECAT Day Timetable</title>
+<meta name="claude:search" content="Day-by-day timetable for ECAT prep classes with workout, temple and recording times. Test day is Tuesday.Pick a weekday to see the full day, with clashing classes moved after the temple.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root {
+  --bg: #f7f6f2;
+  --fg: #1d1c1a;
+  --muted: #6b675f;
+  --line: #d9d5cb;
+  --card: #ffffff;
+  --routine: #e3f1e6;
+  --temple: #ece6f7;
+  --class: #e2ecf8;
+  --moved: #fdf0cf;
+  --friend: #ebebe9;
+  --test: #f8e1e1;
+  --warn: #b3261e;
+  --accent: #2d5b8a;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a1917;
+    --fg: #ecebe6;
+    --muted: #a7a398;
+    --line: #3a3833;
+    --card: #232220;
+    --routine: #243a2a;
+    --temple: #2f2840;
+    --class: #22344a;
+    --moved: #4a3c1c;
+    --friend: #2e2e2c;
+    --test: #4a2424;
+    --warn: #ff8a80;
+    --accent: #8ab4e0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1a1917;
+  --fg: #ecebe6;
+  --muted: #a7a398;
+  --line: #3a3833;
+  --card: #232220;
+  --routine: #243a2a;
+  --temple: #2f2840;
+  --class: #22344a;
+  --moved: #4a3c1c;
+  --friend: #2e2e2c;
+  --test: #4a2424;
+  --warn: #ff8a80;
+  --accent: #8ab4e0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: 20px;
+  padding-bottom: 32px;
+}
+main { max-width: 720px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 4px; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 6px; }
+select {
+  font: inherit;
+  padding: 10px 12px;
+  width: 100%;
+  max-width: 280px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--fg);
+}
+select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h2 { font-size: 17px; margin: 22px 0 10px; }
+.list { display: flex; flex-direction: column; gap: 8px; }
+.row {
+  display: grid;
+  grid-template-columns: minmax(104px, 130px) 1fr;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--card);
+  border-left: 4px solid var(--line);
+  min-width: 0;
+}
+.row.routine { border-left-color: #4f9a62; background: var(--routine); }
+.row.temple { border-left-color: #7b5cb8; background: var(--temple); }
+.row.class { border-left-color: var(--accent); background: var(--class); }
+.row.moved { border-left-color: #c48a12; background: var(--moved); }
+.row.friend { border-left-color: var(--muted); background: var(--friend); }
+.row.test { border-left-color: var(--warn); background: var(--test); }
+.time { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 14px; }
+.title { font-weight: 600; }
+.kind { font-size: 12px; color: var(--muted); }
+.empty { color: var(--muted); font-style: italic; }
+.moved-note { margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--moved); font-size: 14px; }
+.moved-note li { margin: 4px 0; }
+.moved-note ul { margin: 6px 0 0; padding-left: 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 13px; }
+.tablewrap { overflow-x: auto; }
+.note { color: var(--muted); font-size: 13px; margin-top: 16px; }
+</style>
+
+<main>
+  <h1>ECAT day timetable</h1>
+  <p class="sub">Test day is Tuesday.Classes that clash with the temple or workout are moved to 9:15pm, and the original time is noted below. Times are Karachi time.</p>
+
+  <label for="day">Day</label>
+  <select id="day">
+    <option value="Mon">Monday</option>
+    <option value="Tue">Tuesday (test day)</option>
+    <option value="Wed">Wednesday</option>
+    <option value="Thu">Thursday</option>
+    <option value="Fri">Friday</option>
+    <option value="Sat">Saturday</option>
+    <option value="Sun">Sunday</option>
+  </select>
+
+  <h2 id="heading">Monday</h2>
+  <div class="list" id="list"></div>
+  <div id="moved"></div>
+
+  <h2>Weekly timetable</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Day</th><th>Live classes</th></tr></thead>
+      <tbody id="weekly"></tbody>
+    </table>
+  </div>
+
+  <h2>Backlog recordings this week</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Date</th><th>Recording</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>Wed 16 Dec</td><td>Physics (Sir Ronald), lecture 1</td><td>9:15 – 11:15pm</td></tr>
+        <tr><td>Thu 17 Dec</td><td>Maths (Sir Aftab), lecture 1</td><td>9:15 – 11:15pm</td></tr>
+        <tr><td>Fri 18 Dec</td><td>General Maths (Sir Shamsad), lecture 1</td><td>9:15 – 10:45pm</td></tr>
+        <tr><td>Sat 19 Dec</td><td>English (Sir Ahtesham), lecture 1</td><td>10:00am – 12:00pm</td></tr>
+        <tr><td>Sun 20 Dec</td><td>Maths (Sir Aftab), lecture 2</td><td>10:00am – 12:00pm</td></tr>
+        <tr><td>Tue 22 Dec</td><td>English (Sir Ahtesham), lecture 2</td><td>9:15 – 11:15pm</td></tr>
+        <tr><td>Wed 23 Dec</td><td>Maths (Sir Aftab), lecture 3</td><td>9:15 – 11:15pm</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+// Times in minutes after midnight.
+const NAMES = { Mon: "Monday", Tue: "Tuesday (test day)", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday", Sat: "Saturday", Sun: "Sunday" };
+const ORDER = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
+
+const ROUTINE = [
+  { s: 420, e: 460, t: "Workout (40 min)", kind: "routine" },
+  { s: 465, e: 510, t: "Cleaning", kind: "routine" },
+  { s: 1165, e: 1260, t: "Temple (7:25 – 9:00pm)", kind: "temple" }
+];
+
+const FRIEND = {
+  Sat: { s: 1290, e: 1380, t: "Friend's study (9:30 – 11:00pm)" },
+  Sun: { s: 1260, e: 1380, t: "Friend's study (9:00 – 11:00pm)" }
+};
+
+const CLASSES = {
+  Mon: [
+    { s: 855, e: 960, t: "Physics (Sir Ronald)" },
+    { s: 960, e: 1080, t: "English (Sir Ahtesham)" },
+    { s: 1140, e: 1200, t: "English (Sir Ahtesham)" }
+  ],
+  Tue: [{ s: 855, e: 960, t: "Physics (Sir Ronald)" }],
+  Wed: [{ s: 855, e: 960, t: "Physics (Sir Ronald)" }],
+  Thu: [
+    { s: 855, e: 1020, t: "Physics (Sir Ronald)" },
+    { s: 1080, e: 1320, t: "Maths (Sir Aftab)" }
+  ],
+  Fri: [
+    { s: 855, e: 1020, t: "Physics (Sir Ronald)" },
+    { s: 1020, e: 1140, t: "General Maths (Sir Shamsad)" },
+    { s: 1140, e: 1320, t: "Maths (Sir Aftab)" }
+  ],
+  Sat: [
+    { s: 855, e: 960, t: "Physics (Sir Ronald)" },
+    { s: 1020, e: 1140, t: "General Maths (Sir Shamsad)" },
+    { s: 1140, e: 1320, t: "Maths (Sir Aftab)" }
+  ],
+  Sun: [
+    { s: 840, e: 960, t: "English (Sir Ahtesham)" },
+    { s: 960, e: 1080, t: "Maths (Sir Aftab)" }
+  ]
+};
+
+const MOVE_TO = 1275; // 9:15pm, after the temple
+
+const fmt = m => {
+  const h24 = Math.floor(m / 60) % 24;
+  const min = String(m % 60).padStart(2, "0");
+  const ap = h24 < 12 ? "am" : "pm";
+  const h = h24 % 12 === 0 ? 12 : h24 % 12;
+  return h + ":" + min + ap;
+};
+const range = (s, e) => fmt(s) + " – " + fmt(e);
+const overlaps = (a, b) => a.s < b.e && b.s < a.e;
+
+function build(day) {
+  const fixed = ROUTINE.slice();
+  if (FRIEND[day]) fixed.push({ ...FRIEND[day], kind: "friend" });
+
+  const items = fixed.map(f => ({ ...f, cls: f.kind }));
+  const moved = [];
+
+  (CLASSES[day] || []).forEach(c => {
+    const clashes = fixed.filter(f => overlaps(c, f));
+    if (!clashes.length) {
+      items.push({ ...c, kind: "class", cls: "class" });
+      return;
+    }
+    const dur = c.e - c.s;
+    const s = MOVE_TO, e = MOVE_TO + dur;
+    const lateClash = fixed.filter(f => f.kind === "friend" && overlaps({ s, e }, f));
+    items.push({ s, e, t: c.t, kind: "moved", cls: "moved" });
+    moved.push({ ...c, newS: s, newE: e, clashes, lateClash });
+  });
+
+  return { items: items.sort((a, b) => a.s - b.s), moved };
+}
+
+function render(day) {
+  document.getElementById("heading").textContent = NAMES[day];
+  const list = document.getElementById("list");
+  const movedBox = document.getElementById("moved");
+  list.innerHTML = "";
+  movedBox.innerHTML = "";
+
+  if (day === "Tue") {
+    const t = document.createElement("div");
+    t.className = "row test";
+    t.innerHTML = '<div class="time">All day</div><div><div class="title">Test day</div><div class="kind">Classes are listed below</div></div>';
+    list.append(t);
+  }
+
+  const { items, moved } = build(day);
+  items.forEach(it => {
+    const row = document.createElement("div");
+    row.className = "row " + it.cls;
+    const time = document.createElement("div");
+    time.className = "time";
+    time.textContent = range(it.s, it.e);
+    const body = document.createElement("div");
+    const title = document.createElement("div");
+    title.className = "title";
+    title.textContent = it.t;
+    const kind = document.createElement("div");
+    kind.className = "kind";
+    kind.textContent = it.kind === "moved" ? "Live class, moved after temple"
+      : it.kind === "class" ? "Live class"
+      : it.kind === "temple" ? "Temple"
+      : it.kind === "friend" ? "Study"
+      : "Routine";
+    body.append(title, kind);
+    row.append(time, body);
+    list.append(row);
+  });
+
+  if (moved.length) {
+    const box = document.createElement("div");
+    box.className = "moved-note";
+    const head = document.createElement("strong");
+    head.textContent = "Moved classes on " + NAMES[day].replace(" (test day)", "") + ":";
+    const ul = document.createElement("ul");
+    moved.forEach(m => {
+      const li = document.createElement("li");
+      let txt = m.t + " — originally " + range(m.s, m.e) + ", moved to " + range(m.newS, m.newE) + " because it clashes with " + m.clashes.map(c => c.kind === "temple" ? "the temple" : c.kind === "friend" ? "friend's study" : c.t).join(" and ") + ".";
+      if (m.lateClash.length) txt += " This also overlaps friend's study.";
+      li.textContent = txt;
+      ul.append(li);
+    });
+    box.append(head, ul);
+    movedBox.append(box);
+  }
+}
+
+function renderWeekly() {
+  const tbody = document.getElementById("weekly");
+  ORDER.forEach(day => {
+    const tr = document.createElement("tr");
+    const th = document.createElement("td");
+    th.textContent = NAMES[day];
+    const td = document.createElement("td");
+    const classes = CLASSES[day] || [];
+    if (!classes.length) {
+      td.textContent = "No classes";
+    } else {
+      td.textContent = classes.map(c => {
+        const clash = ROUTINE.some(r => overlaps(c, r)) || (FRIEND[day] && overlaps(c, FRIEND[day]));
+        return c.t + " " + range(c.s, c.e) + (clash ? " (moved to 9:15pm)" : "");
+      }).join("; ");
+    }
+    tr.append(th, td);
+    tbody.append(tr);
+  });
+}
+
+const sel = document.getElementById("day");
+sel.addEventListener("change", () => render(sel.value));
+renderWeekly();
+render(sel.value);
+</script>
+
+</body></html>
